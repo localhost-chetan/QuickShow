@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/QuickShow.Web/QuickShow.Web.csproj" />
+  </Folder>
+</Solution>
