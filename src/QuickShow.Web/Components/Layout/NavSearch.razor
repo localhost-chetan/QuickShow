@@ -1,0 +1,72 @@
+@rendermode InteractiveServer
+@implements IDisposable
+@inject NavigationManager NavigationManager
+
+<button type="button" class="qs-icon-btn" aria-label="Search" @onclick="Open">
+    <Blazicon Svg="BootstrapIcon.Search" />
+</button>
+
+@if (_isOpen)
+{
+    <div class="qs-overlay qs-overlay-search" @onclick="Close" @onkeydown="OnKeyDown">
+        <dialog id="nav-search" class="qs-dialog qs-search" open aria-label="Search">
+            <div class="qs-search-panel" @onclick:stopPropagation="@(true)">
+                <input type="search" class="qs-search-input" placeholder="Search movies" aria-label="Search movies" @ref="_input" />
+                <button type="button" class="qs-icon-btn" aria-label="Close search" @onclick="Close">
+                    <Blazicon Svg="BootstrapIcon.XLg" />
+                </button>
+            </div>
+        </dialog>
+    </div>
+}
+
+@code {
+    private bool _isOpen;
+    private bool _focusInput;
+    private ElementReference _input;
+    private EventHandler<LocationChangedEventArgs>? _onLocationChanged;
+
+    protected override void OnInitialized()
+    {
+        // Back/forward navigation closes the dialog.
+        _onLocationChanged = (_, _) =>
+        {
+            _isOpen = false;
+            _ = InvokeAsync(StateHasChanged);
+        };
+        NavigationManager.LocationChanged += _onLocationChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusInput && _isOpen)
+        {
+            _focusInput = false;
+            await _input.FocusAsync();
+        }
+    }
+
+    private void Open()
+    {
+        _isOpen = true;
+        _focusInput = true;
+    }
+
+    private void Close() => _isOpen = false;
+
+    private void OnKeyDown(KeyboardEventArgs e)
+    {
+        if (string.Equals(e.Key, "Escape", StringComparison.Ordinal))
+        {
+            Close();
+        }
+    }
+
+    public void Dispose()
+    {
+        if (_onLocationChanged is not null)
+        {
+            NavigationManager.LocationChanged -= _onLocationChanged;
+        }
+    }
+}

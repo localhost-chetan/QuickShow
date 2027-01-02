@@ -38,9 +38,58 @@ body {
     color: var(--text-primary);
 }
 
+/* Navbar dialogs (shared by NavSearch and NavMenu) */
+.qs-icon-btn {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.qs-icon-btn svg {
+    width: 2rem;
+    height: 2rem;
+    fill: currentColor;
+}
+
+.qs-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+}
+
+.qs-dialog {
+    padding: 0;
+    color: var(--text-primary);
+    border: 0.1rem solid var(--glass-border);
+    border-radius: 1.6rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(1.6rem);
+}
+
 /* Scroll lock while a navbar dialog is open */
-html:has(dialog.qs-dialog[open]) {
+html:has(#nav-search[open]) {
     overflow: hidden;
+}
+
+@media (max-width: 1020px) {
+    html:has(#nav-menu[open]) {
+        overflow: hidden;
+    }
+}
+
+@media (max-width: 380px) {
+    .qs-icon-btn {
+        width: 3.6rem;
+        height: 3.6rem;
+    }
 }
 
 .content-offset {

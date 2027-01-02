@@ -1,0 +1,51 @@
+.qs-menu-btn {
+    display: none;
+}
+
+.qs-overlay-menu {
+    background: transparent;
+}
+
+.qs-menu {
+    margin: 6.4rem 1.6rem auto auto;
+    min-width: 20rem;
+}
+
+.qs-menu-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.2rem;
+}
+
+.qs-menu-panel ::deep .qs-link {
+    padding: 0.8rem 1.8rem;
+    border-radius: 99.9rem;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.qs-menu-panel ::deep .qs-link:hover {
+    background: rgb(255 255 255 / .12);
+}
+
+.qs-menu-panel ::deep .qs-link.active {
+    background: var(--accent);
+    color: var(--text-primary);
+}
+
+@media (max-width: 1020px) {
+    .qs-menu-btn {
+        display: grid;
+    }
+}
+
+/* The overlay only exists for the mobile menu; hide it if the window grows past the breakpoint. */
+@media (width > 1020px) {
+    .qs-overlay-menu {
+        display: none;
+    }
+}

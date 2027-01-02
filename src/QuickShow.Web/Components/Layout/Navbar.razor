@@ -5,48 +5,16 @@
         </a>
 
         <nav class="qs-pill" aria-label="Main">
-            @foreach (var link in Links)
+            @foreach (var link in NavLinks.All)
             {
                 <NavLink class="qs-link" href="@link.Href" Match="link.Match">@link.Text</NavLink>
             }
         </nav>
 
         <div class="qs-actions">
-            <button type="button" class="qs-icon-btn" data-dialog-open="nav-search" aria-label="Search">
-                <Blazicon Svg="BootstrapIcon.Search" />
-            </button>
+            <NavSearch />
             <a class="qs-login" href="/login">Log In</a>
-            <button type="button" class="qs-icon-btn qs-menu-btn" data-dialog-open="nav-menu" aria-label="Open menu">
-                <Blazicon Svg="BootstrapIcon.List" />
-            </button>
+            <NavMenu />
         </div>
     </div>
 </header>
-
-<dialog id="nav-menu" class="qs-dialog qs-menu" aria-label="Menu">
-    <nav class="qs-menu-panel">
-        @foreach (var link in Links)
-        {
-            <NavLink class="qs-link" href="@link.Href" Match="link.Match">@link.Text</NavLink>
-        }
-    </nav>
-</dialog>
-
-<dialog id="nav-search" class="qs-dialog qs-search" aria-label="Search">
-    <div class="qs-search-panel">
-        <input type="search" class="qs-search-input" placeholder="Search movies" aria-label="Search movies" autofocus />
-        <button type="button" class="qs-icon-btn" data-dialog-close aria-label="Close search">
-            <Blazicon Svg="BootstrapIcon.XLg" />
-        </button>
-    </div>
-</dialog>
-
-@code {
-    private static readonly (string Text, string Href, NavLinkMatch Match)[] Links =
-    [
-        ("Home", "/", NavLinkMatch.All),
-        ("Movies", "/movies", NavLinkMatch.Prefix),
-        ("Theatres", "/theatres", NavLinkMatch.Prefix),
-        ("Releases", "/releases", NavLinkMatch.Prefix),
-    ];
-}

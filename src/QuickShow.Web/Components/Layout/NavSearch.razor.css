@@ -1,0 +1,30 @@
+.qs-overlay-search {
+    background: rgb(0 0 0 / .6);
+    backdrop-filter: blur(0.8rem);
+}
+
+.qs-search {
+    width: min(56rem, calc(100% - 3.2rem));
+    margin: 15vh auto auto;
+}
+
+.qs-search-panel {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.2rem;
+}
+
+.qs-search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 1rem 1.6rem;
+    border: 0.1rem solid var(--glass-border);
+    border-radius: 99.9rem;
+    background: rgb(0 0 0 / .35);
+    color: var(--text-primary);
+}
+
+.qs-search-input:focus {
+    outline: 0.2rem solid var(--accent);
+}

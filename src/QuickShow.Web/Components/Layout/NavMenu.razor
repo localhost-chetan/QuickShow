@@ -1,0 +1,72 @@
+@rendermode InteractiveServer
+@implements IDisposable
+@inject NavigationManager NavigationManager
+
+<button type="button" class="qs-icon-btn qs-menu-btn" aria-label="Open menu" @onclick="Open">
+    <Blazicon Svg="BootstrapIcon.List" />
+</button>
+
+@if (_isOpen)
+{
+    <div class="qs-overlay qs-overlay-menu" @onclick="Close" @onkeydown="OnKeyDown">
+        <dialog id="nav-menu" class="qs-dialog qs-menu" open aria-label="Menu">
+            <nav class="qs-menu-panel" tabindex="-1" @ref="_panel" @onclick:stopPropagation="@(true)">
+                @foreach (var link in NavLinks.All)
+                {
+                    <NavLink class="qs-link" href="@link.Href" Match="link.Match" @onclick="Close">@link.Text</NavLink>
+                }
+            </nav>
+        </dialog>
+    </div>
+}
+
+@code {
+    private bool _isOpen;
+    private bool _focusPanel;
+    private ElementReference _panel;
+    private EventHandler<LocationChangedEventArgs>? _onLocationChanged;
+
+    protected override void OnInitialized()
+    {
+        // Back/forward navigation closes the menu.
+        _onLocationChanged = (_, _) =>
+        {
+            _isOpen = false;
+            _ = InvokeAsync(StateHasChanged);
+        };
+        NavigationManager.LocationChanged += _onLocationChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusPanel && _isOpen)
+        {
+            _focusPanel = false;
+            await _panel.FocusAsync();
+        }
+    }
+
+    private void Open()
+    {
+        _isOpen = true;
+        _focusPanel = true;
+    }
+
+    private void Close() => _isOpen = false;
+
+    private void OnKeyDown(KeyboardEventArgs e)
+    {
+        if (string.Equals(e.Key, "Escape", StringComparison.Ordinal))
+        {
+            Close();
+        }
+    }
+
+    public void Dispose()
+    {
+        if (_onLocationChanged is not null)
+        {
+            NavigationManager.LocationChanged -= _onLocationChanged;
+        }
+    }
+}
